@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Mi Pagina{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='Estilos.css') }}">
+</head>
+<body>
+
+  <header>
+    <h1>Mi Sitio</h1>
+    <nav>
+      <a href="/">Salir</a>
+      <a href="/pedido">pedidos</a>
+      <a href="/admin">usuarios</a>
+       <a href="/productos">productos</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Bienvenido a mi restaurante</h2>
+    <p>Aqui encontraras todos los menus disponibles</p>
+  </section>
+
+  <main>
+
+  
+    <div class="seccion-form">
+      <h2>Registro de proveedor</h2>
+      <form action="/insertarPRO" method="POST" enctype="multipart/form-data">
+        <div class="campo">
+          <label>Nombre</label>
+          <input type="text" name="nombre" placeholder="nombre">
+        </div>
+        <div class="campo">
+          <label>Correo</label>
+          <input type="text" name="correo" placeholder="correo">
+        </div>
+        <div class="campo">
+          <label>Telefono</label>
+          <input type="number" name="telefono" placeholder="0.00" step="0.01">
+        </div>
+         <div class="campo">
+          <label>nombre producto</label>
+          <input type="text" name="producto" placeholder="producto" >
+        </div>
+        
+        <button class="btn-enviar" type="submit">Enviar</button>
+      </form>
+    </div>
+
+ 
+    <div class="seccion-tabla">
+      <h2>Tabla de proveedores</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Nombre proveedor</th>
+            <th>correo proveedor</th>
+            <th>telefono proveedor</th>
+            <th>id_producto</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in proveedor %}
+          <tr>
+            <td>{{ p[0] }}</td>
+            <td>{{ p[1] }}</td>
+            <td>{{ p[2] }}</td>
+            <td>{{ p[3] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Mi Sitio. Todos los derechos reservados.</p>
+  </footer>
+
+</body>
+</html>

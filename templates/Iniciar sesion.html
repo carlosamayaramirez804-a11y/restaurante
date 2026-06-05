@@ -1,0 +1,33 @@
+{% extends 'index.html' %}
+{% block title %}Iniciar sesión{% endblock %}
+{% block content %}
+
+  
+    <div class="seccion-form">
+      <h2>Iniciar sesion</h2>
+      <form action="/iniciarS" method="POST" enctype="multipart/form-data">
+        <div class="campo">
+          <label>Nombre</label>
+          <input type="text" name="nombre" placeholder="nombre">
+        </div>
+        <div class="campo">
+          <label>Contraseña</label>
+          <input type="text" name="contraseña" placeholder="contraseña">
+        </div>
+        <label for="rol">Selecciona un rol:</label>
+          <div>
+         <select name="rol" id="rol">
+        <option value="administrador">Administrador</option>
+        <option value="cliente">Cliente</option>
+        <option value="mesero">Mesero</option>
+        <option value="chef">Chef</option>
+         </select>
+         </div>
+        <button class="btn-enviar" type="submit">Enviar</button>
+      </form>
+    </div>
+
+ 
+   
+{% endblock %}
+ 
